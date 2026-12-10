@@ -1,0 +1,32 @@
+[project]
+name = "parcours-pere-noel"
+version = "0.1.0"
+description = "TSP for Santa Clauss"
+readme = "README.md"
+authors = [
+    { name = "hbodo", email = "160721380+hbodo@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "cartiflette>=0.4.0",
+    "geopandas>=1.2.1",
+    "ipywidgets>=8.1.9",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "ortools>=9.15.6755",
+    "pandas>=3.1.2",
+    "pulp[highs]>=4.3.1",
+]
+
+[project.scripts]
+parcours-pere-noel = "parcours_pere_noel:main"
+
+[build-system]
+requires = ["uv_build>=0.12.9,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "jupyterlab>=4.6.7",
+]

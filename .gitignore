@@ -1,0 +1,27 @@
+# Environnement virtuel créé par uv
+.venv/
+
+# Fichiers compilés de Python
+__pycache__/
+*.py[cod]
+
+# Fichiers de construction du paquet
+build/
+dist/
+wheels/
+*.egg-info/
+
+# Points de sauvegarde automatiques de Jupyter
+.ipynb_checkpoints/
+
+# Réglages des éditeurs
+.vscode/
+.idea/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Fichiers d'environnement (mots de passe, clés)
+.env
