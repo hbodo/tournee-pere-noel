@@ -8,7 +8,7 @@ Le même problème se pose, avec une autre matrice de distances, pour les tourn�
  
 ## Hypothèses
  
-- **Départ : Mâcon.** Le Père Noël arrive de l'Ain par Feillens, où l'on cultive des carottes (les rennes adorent cela).
+- **Départ : Mâcon.** Le Père Noël arrive de l'Ain par Replonges, où les rennes font le plein de foin.
 - **Arrivée : Cronat**, la commune la plus à l'ouest du département.
 - **Distances à vol d'oiseau** : le Père Noël voyage dans les airs. On utilise la distance euclidienne entre les communes, en coordonnées Lambert-93 (EPSG:2154), donc en mètres.
 - **Un point par commune** : le point représentatif de son territoire, qui est toujours à l'intérieur de la commune. Pour une commune en plusieurs morceaux, comme Mâcon, il peut tomber dans n'importe lequel des morceaux.
