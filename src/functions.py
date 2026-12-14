@@ -20,7 +20,7 @@ def graphique(trajet, dpt, debut, fin) :
     ax = dpt.plot(figsize=(16, 10), color="#F0F0EC", edgecolor="#D5D5D0", linewidth=0.25, alpha=0.9)
     ligne.plot(ax=ax, color="#D65A4A", linewidth=0.8, alpha = 0.75)
     
-    villes = dpt[(dpt["POPULATION"] > 9000) | dpt.index.isin([debut, fin])].copy()
+    villes = dpt[(dpt["POPULATION"] > 9000) | dpt.index.isin([debut, fin, 168,219,251])].copy()
 
     villes.plot(ax=ax, color="#F0F0EC")
     
