@@ -35,7 +35,7 @@ Le modèle complet est détaillé dans le notebook `main.ipynb`.
 | OR-Tools (120 s de recherche) | 1 997 km | + 2,9 % |
 | Programmation linéaire (ajout progressif) | **1 939 km** | — |
  
-Par rapport au plus proche voisin, la tournée optimale est plus courte de 488 km, soit 20 %.
+Par rapport au plus proche voisin, la tournée optimale est plus courte d'environ 489 km, soit 20 %.
  
 **Optimalité.** HiGHS s'arrête quand l'écart entre sa meilleure solution et sa borne inférieure descend sous 0,01 %. Le vrai optimum est donc compris entre **1 939,265 km** (borne inférieure) et **1 939,458 km** (longueur trouvée) : la tournée obtenue est optimale à 194 m près.
  
