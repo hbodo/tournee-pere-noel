@@ -11,7 +11,7 @@ Le même problème se pose, avec une autre matrice de distances, pour les tourn�
 - **Départ : Mâcon.** Le Père Noël arrive de l'Ain par Replonges, où les rennes font le plein de foin.
 - **Arrivée : Cronat**, la commune la plus à l'ouest du département.
 - **Distances à vol d'oiseau** : le Père Noël voyage dans les airs. On utilise la distance euclidienne entre les communes, en coordonnées Lambert-93 (EPSG:2154), donc en mètres.
-- **Un point par commune** : le point représentatif de son territoire, qui est toujours à l'intérieur de la commune. Pour une commune en plusieurs morceaux, comme Mâcon, il peut tomber dans n'importe lequel des morceaux.
+- **Un point par commune** : le point représentatif de son territoire, qui est toujours à l'intérieur de la commune. Pour une commune en plusieurs morceaux, il peut tomber dans n'importe lequel des morceaux, sauf pour Mâcon : son point est placé dans son plus grand morceau, la ville, au sud.
  
 ## Données
  
@@ -31,15 +31,15 @@ Le modèle complet est détaillé dans le notebook `main.ipynb`.
  
 | Méthode | Longueur | Écart à la programmation linéaire |
 |---|---|---|
-| Plus proche voisin | 2 478,5 km | + 27,9 % |
-| OR-Tools (120 s de recherche) | 1 985,1 km | + 2,4 % |
-| Programmation linéaire (ajout progressif) | **1 938,2 km** | — |
+| Plus proche voisin | 2 428 km | + 25,2 % |
+| OR-Tools (120 s de recherche) | 1 997 km | + 2,9 % |
+| Programmation linéaire (ajout progressif) | **1 939 km** | — |
  
-Par rapport au plus proche voisin, la tournée optimale est plus courte de 540 km, soit 21,8 %.
+Par rapport au plus proche voisin, la tournée optimale est plus courte de 488 km, soit 20 %.
  
-**Optimalité.** HiGHS s'arrête quand l'écart entre sa meilleure solution et sa borne inférieure descend sous 0,01 %. Le vrai optimum est donc compris entre **1 938,049 km** (borne inférieure) et **1 938,243 km** (longueur trouvée) : la tournée obtenue est optimale à 193 m près.
+**Optimalité.** HiGHS s'arrête quand l'écart entre sa meilleure solution et sa borne inférieure descend sous 0,01 %. Le vrai optimum est donc compris entre **1 939,265 km** (borne inférieure) et **1 939,458 km** (longueur trouvée) : la tournée obtenue est optimale à 194 m près.
  
-**Temps de calcul de la programmation linéaire.** 17 itérations ont été nécessaires. Hors itération 15, dont la durée a été faussée par une mise en veille de l'ordinateur, les résolutions ont pris environ 56 minutes, sans compter la construction du modèle. La formulation Miller-Tucker-Zemlin, elle, a demandé environ 13 minutes pour seulement 30 communes.
+**Temps de calcul de la programmation linéaire.** 17 itérations ont été nécessaires. Les résolutions ont pris environ 64 minutes au total, sans compter la construction du modèle. La formulation Miller-Tucker-Zemlin, elle, a demandé environ 13 minutes pour seulement 30 communes.
  
 ## Organisation du projet
  
@@ -50,7 +50,7 @@ parcours-pere-noel/
 │   └── visualisation.ipynb   # cartes des tournées
 ├── src/
 │   └── functions.py          # fonctions réutilisées par les notebooks
-│   └── parcours_pere_noel/         # fonctions réutilisées par les notebooks
+│   └── parcours_pere_noel/         
 ├── data/                     # tournées exportées en CSV par les notebooks
 ├── pyproject.toml
 └── uv.lock
@@ -76,4 +76,3 @@ Principales bibliothèques : `cartiflette`, `geopandas`, `pandas`, `numpy`, `mat
 - Les distances sont à vol d'oiseau. Pour une vraie tournée en camion, il faudrait une matrice de temps de trajet par la route, mais le modèle d'optimisation resterait le même.
 - Le résultat dépend du point choisi pour chaque commune (ici le point représentatif, et non la mairie).
 - La solution de la programmation linéaire est optimale à 0,01 % près, et non exactement.
- 
